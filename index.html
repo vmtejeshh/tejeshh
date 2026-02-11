@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers at Ironman Pvt. Ltd.</title>
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #8B0000; /* Dark Red */
+            --secondary-color: #FFD700; /* Gold/Yellow */
+            --dark-bg: #1a1a1a;
+            --light-text: #f4f4f4;
+            --section-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-text);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 10px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #a00000;
+        }
+
+        /* About Section */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .ceo-quote {
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Jobs Section */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .job-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .job-tags {
+            margin: 10px 0;
+        }
+
+        .tag {
+            background: #eee;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        /* Application Form */
+        .form-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .container { flex-direction: column; text-align: center; }
+            nav ul { margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Ironman Pvt. Ltd.</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#careers">Openings</a></li>
+                    <li><a href="#contact">Apply</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div>
+                <h1>Forge Your Future With Us</h1>
+                <p>Join the team building the next generation of innovation.</p>
+                <a href="#careers" class="btn">View Open Positions</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section container">
+        <div class="section-title">
+            <h2>Our Vision</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Innovation at the Core</h3>
+                <p>At Ironman Pvt. Ltd., we believe in pushing boundaries. Founded with an entrepreneurial spirit, we are a team of dreamers, doers, and builders looking to change the industry landscape.</p>
+                
+                <div class="ceo-quote">
+                    <p>"We don't just hire employees; we partner with visionaries. If you have the drive to build something extraordinary, you belong here."</p>
+                    <br>
+                    <strong>— Tejeshh, CEO</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="careers" class="section" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Current Openings</h2>
+                <p>Find the role that fits your superpower.</p>
+            </div>
+            
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <h3>Business Development Manager</h3>
+                    <div class="job-tags">
+                        <span class="tag">Full Time</span>
+                        <span class="tag">Sales</span>
+                    </div>
+                    <p>Drive growth and forge new partnerships. Ideally suited for someone with a strong entrepreneurial mindset.</p>
+                    <br>
+                    <a href="#contact" class="btn" style="padding: 5px 15px; font-size: 0.9rem;">Apply Now</a>
+                </div>
+
+                <div class="job-card">
+                    <h3>Senior Software Engineer</h3>
+                    <div class="job-tags">
+                        <span class="tag">Remote</span>
+                        <span class="tag">Tech</span>
+                    </div>
+                    <p>Build scalable solutions. Requires experience in modern web frameworks and cloud infrastructure.</p>
+                    <br>
+                    <a href="#contact" class="btn" style="padding: 5px 15px; font-size: 0.9rem;">Apply Now</a>
+                </div>
+
+                <div class="job-card">
+                    <h3>Marketing Specialist</h3>
+                    <div class="job-tags">
+                        <span class="tag">Hybrid</span>
+                        <span class="tag">Creative</span>
+                    </div>
+                    <p>Tell our story to the world. We need a creative mind to handle social media and brand strategy.</p>
+                    <br>
+                    <a href="#contact" class="btn" style="padding: 5px 15px; font-size: 0.9rem;">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section container">
+        <div class="section-title">
+            <h2>Apply Now</h2>
+            <p>Ready to join the team? Send us your details.</p>
+        </div>
+
+        <div class="form-container">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Position Applying For</label>
+                    <select id="position" name="position">
+                        <option value="BDM">Business Development Manager</option>
+                        <option value="Dev">Senior Software Engineer</option>
+                        <option value="Marketing">Marketing Specialist</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="coverletter">Why should we hire you?</label>
+                    <textarea id="coverletter" name="coverletter" rows="5" placeholder="Tell us about your skills and experience..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Ironman Pvt. Ltd. All Rights Reserved.</p>
+            <p>Leadership: Tejeshh (CEO)</p>
+        </div>
+    </footer>
+
+</body>
+</html>
